@@ -1,0 +1,7 @@
+sku,item,warehouse,units_in_stock,reorder_point
+NH-001,Oak Dining Table,Lyon,12,5
+NH-002,Countertop Air Fryer,Lyon,54,20
+NH-003,Oak Dining Table,Marseille,3,5
+NH-004,Ceramic Cookware Set,Lyon,31,10
+NH-005,Countertop Air Fryer,Marseille,8,20
+NH-006,Ceramic Cookware Set,Marseille,0,10

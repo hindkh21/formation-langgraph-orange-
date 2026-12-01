@@ -1,0 +1,9 @@
+{
+  "$schema": "https://langgra.ph/schema.json",
+  "dependencies": ["."],
+  "graphs": {
+    "novagroup_support": "./deploy_graph.py:make_graph"
+  },
+  "env": "./my_key.env",
+  "python_version": "3.12"
+}

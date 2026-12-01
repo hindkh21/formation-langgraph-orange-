@@ -1,0 +1,6 @@
+{
+  "SPX": {"name": "S&P 500", "change_pct": -1.8, "note": "Broad sell-off on rate concerns."},
+  "NDX": {"name": "Nasdaq 100", "change_pct": -2.6, "note": "Tech-heavy, more volatile today."},
+  "AGG": {"name": "US Aggregate Bonds", "change_pct": 0.3, "note": "Modest gain as investors rotate to safety."},
+  "GOLD": {"name": "Gold", "change_pct": 1.1, "note": "Up on safe-haven demand."}
+}

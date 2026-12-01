@@ -1,0 +1,162 @@
+digraph Project5Debugging {
+    rankdir=TB;
+    fontname="Helvetica,sans-Serif";
+    nodesep=0.55;
+    ranksep=0.65;
+    node [fontname="Helvetica,sans-Serif", shape=box, style="rounded,filled", color="#555555"];
+    edge [fontname="Helvetica,sans-Serif", fontsize=11, color="#555555"];
+
+    labelloc="t";
+    label=<<table border="0" cellborder="0"><tr><td align="left"><font point-size="20"><b>PROJECT 5 — The Agentic Escape Game: Debugging Production</b></font></td></tr><tr><td align="left"><font point-size="13" color="#555555">Code structure &amp; what you are expected to build</font></td></tr></table>>;
+
+    // ---------------------------------------------------------------
+    // Legend
+    // ---------------------------------------------------------------
+    subgraph cluster_legend {
+        label="Legend";
+        style="rounded"; color="#aaaaaa"; fontsize=12;
+        legend [shape=plaintext, style="none", label=<
+            <table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="white">
+                <tr><td bgcolor="#d4edda" width="20"></td><td align="left">Provided / already fixed — study it</td></tr>
+                <tr><td bgcolor="#fff3cd" width="20"></td><td align="left">TODO — you diagnose &amp; fix this</td></tr>
+            </table>
+        >];
+    }
+
+    // ---------------------------------------------------------------
+    // CLI entry point
+    // ---------------------------------------------------------------
+    main_py [fillcolor="#d4edda", color="#28a745", shape=box, label=<
+        <b>main.py</b><br/>
+        <font point-size="10">Provided</font><br/>
+        <font point-size="10">CLI: --incident N / --all / --langsmith-check</font>
+    >];
+
+    // ---------------------------------------------------------------
+    // src/nova_triage/
+    // ---------------------------------------------------------------
+    subgraph cluster_src {
+        label="src/nova_triage/"; labelloc="t"; fontsize=13; fontname="Helvetica,sans-Serif bold";
+        style="rounded"; color="#888888";
+
+        tracing_py [fillcolor="#d4edda", color="#28a745", label=<
+            <b>tracing.py</b><br/>
+            <font point-size="10">Provided — READ FIRST</font><br/>
+            <font point-size="10">SpanCollector, run_traced, summarize_trace</font>
+        >];
+
+        graph_py [fillcolor="#d4edda", color="#28a745", label=<
+            <b>graph.py</b><br/>
+            <font point-size="10">Provided</font><br/>
+            <font point-size="10">Wires the async StateGraph — topology is correct</font>
+        >];
+
+        router_py [fillcolor="#d4edda", color="#28a745", label=<
+            <b>router.py</b><br/>
+            <font point-size="10">Provided — INC-01 fixed (worked example)</font><br/>
+            <font point-size="10">Supervisor: classify_intent</font>
+        >];
+
+        agents_py [fillcolor="#fff3cd", color="#ffc107", label=<
+            <b>agents.py</b><br/>
+            <font point-size="10">TODO — INC-03 (pt.2), INC-04, INC-05</font><br/>
+            <font point-size="10">billing / tech / orders nodes</font>
+        >];
+
+        tools_py [fillcolor="#fff3cd", color="#ffc107", label=<
+            <b>tools.py</b><br/>
+            <font point-size="10">TODO — INC-03</font><br/>
+            <font point-size="10">lookup_order / run_diagnostic / issue_refund</font>
+        >];
+
+        config_py [fillcolor="#fff3cd", color="#ffc107", label=<
+            <b>config.py</b><br/>
+            <font point-size="10">TODO — INC-02</font><br/>
+            <font point-size="10">traced_config(): run_name / tags / metadata</font>
+        >];
+
+        support_py [fillcolor="#d4edda", color="#28a745", shape=box, label="state.py + paths.py — provided (supporting)"];
+
+        tracing_py -> graph_py [style=invis];
+        graph_py -> router_py;
+        graph_py -> agents_py [label="billing/tech/orders nodes"];
+        router_py -> agents_py [style=invis];
+        agents_py -> tools_py [label="calls tools"];
+        tools_py -> config_py [style=invis];
+        config_py -> support_py [style=invis];
+    }
+
+    main_py -> tracing_py [label="run_traced(graph, query, config)"];
+    main_py -> graph_py [label="build_graph()"];
+    main_py -> config_py [label="traced_config(incident)"];
+
+    // ---------------------------------------------------------------
+    // The 5 incidents
+    // ---------------------------------------------------------------
+    incidents [shape=plaintext, style="none", label=<
+        <table border="1" cellborder="1" cellspacing="0" cellpadding="6" color="#888888" bgcolor="white">
+            <tr><td colspan="3" align="left" bgcolor="#eeeeee"><font point-size="14"><b>The 5 incidents — data/incidents.json</b></font></td></tr>
+            <tr>
+                <td bgcolor="#d4edda" port="inc01"><b>INC-01</b></td>
+                <td align="left">Refund misrouted to orders desk</td>
+                <td align="left">fixed — worked example</td>
+            </tr>
+            <tr>
+                <td bgcolor="#fff3cd" port="inc02"><b>INC-02</b></td>
+                <td align="left">12,000 runs, none filterable</td>
+                <td align="left">fix in config.py</td>
+            </tr>
+            <tr>
+                <td bgcolor="#fff3cd" port="inc03"><b>INC-03</b></td>
+                <td align="left">Unknown order id &#8594; &quot;on its way&quot;</td>
+                <td align="left">fix in tools.py + agents.py</td>
+            </tr>
+            <tr>
+                <td bgcolor="#fff3cd" port="inc04"><b>INC-04</b></td>
+                <td align="left">Tech replies ignore what customer said</td>
+                <td align="left">fix in agents.py</td>
+            </tr>
+            <tr>
+                <td bgcolor="#fff3cd" port="inc05"><b>INC-05</b></td>
+                <td align="left">Retry storm &#8594; GraphRecursionError</td>
+                <td align="left">fix in agents.py (trickiest)</td>
+            </tr>
+        </table>
+    >];
+
+    data_json [fillcolor="#d4edda", color="#28a745", label="incidents.json / orders.json\nProvided fixtures"];
+    data_json -> incidents [label="feeds the 5 incidents", color="#999999", fontcolor="#999999"];
+    data_json -> postmortem [style=invis];
+
+    postmortem [fillcolor="#fff3cd", color="#ffc107", label=<
+        POSTMORTEM.md<br/>
+        <font point-size="10">Row 1 done (template) — write rows 2-5</font><br/>
+        <font point-size="10">symptom &#8594; trace evidence &#8594; root cause &#8594; fix</font>
+    >];
+
+    incidents:inc01 -> router_py [style=dashed, color="#999999"];
+    incidents:inc02 -> config_py [style=dashed, color="#999999"];
+    incidents:inc03 -> tools_py [style=dashed, color="#999999"];
+    incidents:inc04 -> agents_py [style=dashed, color="#999999"];
+    incidents:inc05 -> agents_py [style=dashed, color="#999999"];
+
+    // ---------------------------------------------------------------
+    // tests/
+    // ---------------------------------------------------------------
+    subgraph cluster_tests {
+        label="tests/"; labelloc="t"; fontsize=13; fontname="Helvetica,sans-Serif bold";
+        style="rounded"; color="#888888";
+
+        test_inc1 [fillcolor="#d4edda", color="#28a745", label=<
+            test_incident_1_routing.py<br/>
+            <font point-size="10">green out of the box</font>
+        >];
+        test_inc2345 [fillcolor="#fff3cd", color="#ffc107", label=<
+            test_incident_{2,3,4,5}_*.py<br/>
+            <font point-size="10">make them pass (20 tests total)</font>
+        >];
+        test_inc1 -> test_inc2345 [style=invis];
+    }
+
+    incidents -> test_inc2345 [label="validated by pytest", color="#999999", fontcolor="#999999"];
+}

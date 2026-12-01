@@ -1,0 +1,26 @@
+# Installed into the Docker image by `langgraph up` — NOT into the shared
+# gen_ai environment (`langgraph dev` runs in gen_ai and never reads it,
+# which is exactly why a missing line only shows up in Docker).
+#
+# TODO: pin (name==version) every package the graph needs at runtime.
+#   - every third-party package imported by deploy_graph.py and novagroup_support/
+#   - plus what is needed at runtime but never imported by name
+#     (look closely at how agent.py picks its model)
+#   - same versions as the repository-root requirements.txt
+#
+# ⚠️ Switched from Bedrock to an API-key provider for Docker (see the brief,
+# section 4)? Also pin that provider's LangChain package here (e.g.
+# langchain-openai, same version as the repo root) — and keep langchain-aws
+# + boto3, test_packaging.py still checks them.
+# Installed into the Docker image by `langgraph up` — NOT into the shared
+# gen_ai environment (`langgraph dev` runs in gen_ai and never reads it,
+# which is exactly why a missing line only shows up in Docker).
+# Same pins as the repository-root requirements.txt, so the image runs
+# exactly what the notebooks and the test suite run.
+langchain==1.3.18
+langchain-core==1.6.13
+langgraph==1.2.11
+# Never imported by name: `create_agent(model="bedrock:...")` loads it from
+# the provider prefix, and it pulls boto3 to reach Bedrock.
+langchain-aws==1.7.5
+boto3==1.43.91

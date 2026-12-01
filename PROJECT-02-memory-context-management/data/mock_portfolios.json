@@ -1,0 +1,17 @@
+{
+  "CLIENT-001": {
+    "allocation": {"equities": 60, "bonds": 30, "cash": 10},
+    "unrealized_gains_pct": 12.4,
+    "last_rebalanced": "2026-03-15"
+  },
+  "CLIENT-002": {
+    "allocation": {"equities": 40, "bonds": 50, "cash": 10},
+    "unrealized_gains_pct": 4.1,
+    "last_rebalanced": "2026-06-01"
+  },
+  "CLIENT-003": {
+    "allocation": {"equities": 85, "bonds": 10, "cash": 5},
+    "unrealized_gains_pct": 21.7,
+    "last_rebalanced": "2026-01-20"
+  }
+}

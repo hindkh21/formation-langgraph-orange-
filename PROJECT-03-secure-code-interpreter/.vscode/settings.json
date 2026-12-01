@@ -1,0 +1,8 @@
+{
+    "python.defaultInterpreterPath": "/home/retengr/gen_ai/bin/python3.12",
+    "python.testing.pytestEnabled": true,
+    "python.testing.cwd": "${workspaceFolder}/src",
+    "python.testing.pytestArgs": [
+        "../tests"
+    ]
+}

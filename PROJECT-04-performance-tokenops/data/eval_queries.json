@@ -1,0 +1,14 @@
+[
+  {"query": "Hi", "kind": "simple"},
+  {"query": "What are your customer support hours?", "kind": "simple"},
+  {"query": "What are your customer support hours?", "kind": "simple-repeat"},
+  {"query": "Do you ship to Canada?", "kind": "simple"},
+  {"query": "How do I reset my Nova account password?", "kind": "simple"},
+  {"query": "What are your customer support hours?", "kind": "simple-repeat"},
+  {"query": "Why is my NovaTech order still marked as processing after five days, and what are my options if it does not ship by tomorrow?", "kind": "complex"},
+  {"query": "Compare the NovaHome Standard and Premium warranty plans and explain step by step which one is better for a customer who moves house often.", "kind": "complex"},
+  {"query": "What is your return policy, how long does delivery usually take, and do you ship to Canada?", "kind": "multi-part"},
+  {"query": "Explain the trade-offs between paying for expedited shipping versus waiting for standard shipping on a fragile item.", "kind": "complex"},
+  {"query": "Do you ship to Canada?", "kind": "simple-repeat"},
+  {"query": "Can I change the delivery address on an order that has already been dispatched?", "kind": "simple"}
+]

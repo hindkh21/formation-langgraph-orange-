@@ -1,0 +1,40 @@
+{
+  "NG-1001": {
+    "brand": "NovaTech",
+    "item": "Nova SoundBuds Pro",
+    "status": "Delivered",
+    "last_update": "2026-08-10",
+    "warranty_months": 18
+  },
+  "NG-1002": {
+    "brand": "NovaTech",
+    "item": "Nova 14 Laptop",
+    "status": "Shipped",
+    "last_update": "2026-08-20",
+    "warranty_months": 0
+  },
+  "NG-2001": {
+    "brand": "NovaStyle",
+    "item": "Wool Overcoat - Size M",
+    "status": "Delivered",
+    "last_update": "2026-08-05"
+  },
+  "NG-2002": {
+    "brand": "NovaStyle",
+    "item": "Running Sneakers - Size 42",
+    "status": "Delivered",
+    "last_update": "2026-07-15"
+  },
+  "NG-3001": {
+    "brand": "NovaHome",
+    "item": "Oak Dining Table",
+    "status": "Out for delivery",
+    "last_update": "2026-08-24"
+  },
+  "NG-3002": {
+    "brand": "NovaHome",
+    "item": "Countertop Air Fryer",
+    "status": "Delivered",
+    "last_update": "2026-08-01"
+  }
+}

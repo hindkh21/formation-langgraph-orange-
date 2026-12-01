@@ -1,0 +1,52 @@
+[
+  {
+    "id": "INC-01",
+    "brand": "novatech",
+    "tier": "standard",
+    "query": "I want a refund on my order NG-1001, it arrived broken",
+    "expected_intent": "billing",
+    "expected_contains": "refund",
+    "symptom": "Customer asking for a refund was routed to the orders desk, which has no refund tool, and told their order was 'on its way'. FIXED — see POSTMORTEM row 1.",
+    "status": "fixed"
+  },
+  {
+    "id": "INC-02",
+    "brand": "novahome",
+    "tier": "gold",
+    "query": "I was double-charged for order NG-1002 last Tuesday",
+    "expected_intent": "billing",
+    "expected_contains": "refund",
+    "symptom": "This was a billing incident but nobody could find it in LangSmith: every run is named 'agent' with no tags, so you can't filter to novahome, to billing, or to gold-tier. Building any dashboard (latency, error rate, cost per node) is impossible.",
+    "status": "open"
+  },
+  {
+    "id": "INC-03",
+    "brand": "novatech",
+    "tier": "standard",
+    "query": "Where is my order NG-9999? I ordered it two weeks ago",
+    "expected_intent": "orders",
+    "expected_contains": "couldn't find",
+    "expected_absent": "on its way",
+    "symptom": "Customers with an order id we have no record of are cheerfully told the order 'is on its way'. Support then can't find it anywhere.",
+    "status": "open"
+  },
+  {
+    "id": "INC-04",
+    "brand": "novastyle",
+    "tier": "standard",
+    "query": "The mobile app crashes every time I open my order history screen",
+    "expected_intent": "tech",
+    "symptom": "The tech specialist's reply is generic ('our systems are healthy') and never acknowledges what the customer actually reported. CSAT on tech dropped hard.",
+    "status": "open"
+  },
+  {
+    "id": "INC-05",
+    "brand": "novahome",
+    "tier": "gold",
+    "query": "Your checkout page keeps throwing 500 errors and I can't pay, this is urgent",
+    "expected_intent": "tech",
+    "expected_contains": "infrastructure",
+    "symptom": "On-call was paged: some tech conversations hang for ~30s then return a 500. The diagnostic service is flaky (fails ~50% of calls) and on those runs the customer gets nothing.",
+    "status": "open"
+  }
+]

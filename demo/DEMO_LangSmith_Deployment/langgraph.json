@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "novagroup_support": "./deploy_graph.py:make_graph"
+  },
+  "env": "./my_key.env"
+}

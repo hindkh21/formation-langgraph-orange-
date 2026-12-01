@@ -1,0 +1,14 @@
+[
+  {"id": "KB-RETURN-WINDOW", "title": "Return window", "text": "Items may be returned within 30 days of delivery for a full refund, provided they are unused and in original packaging. Final-sale items (marked 'Final sale' on the product page) cannot be returned."},
+  {"id": "KB-REFUND-TIMING", "title": "Refund processing time", "text": "Approved refunds are issued to the original payment method within 5 to 7 business days after we receive the returned item at our warehouse."},
+  {"id": "KB-RETURN-SHIPPING", "title": "Return shipping cost", "text": "Return shipping is free for defective or damaged items. For change-of-mind returns, a flat EUR 4.95 return-shipping fee is deducted from the refund."},
+  {"id": "KB-DAMAGED", "title": "Damaged on arrival", "text": "If an item arrives damaged, contact support within 48 hours with photos. We ship a replacement at no cost, or issue a full refund including original shipping. No need to return the damaged item unless we ask."},
+  {"id": "KB-DELIVERY-TIMES", "title": "Delivery times", "text": "Standard delivery is 3 to 5 business days within France, 5 to 8 business days elsewhere in the EU. Express delivery (paid) is next business day for orders placed before 14:00."},
+  {"id": "KB-SHIP-CANADA", "title": "Shipping outside the EU", "text": "NovaGroup currently ships only within the European Union. We do not ship to Canada, the UK, Switzerland, or the United States."},
+  {"id": "KB-WARRANTY", "title": "Warranty", "text": "Electronics carry a 2-year manufacturer warranty covering defects in materials and workmanship. Accidental damage and normal wear are not covered. Warranty claims require the order number."},
+  {"id": "KB-PROMO", "title": "Promo codes", "text": "One promo code per order. Codes do not apply to gift cards or already-discounted items, and cannot be added after an order is placed. WELCOME10 gives 10% off a first order over EUR 30."},
+  {"id": "KB-PASSWORD", "title": "Password reset", "text": "Use 'Forgot password' on the sign-in page. The reset link is valid for 60 minutes. If it expires, request a new one. Support cannot set or view account passwords."},
+  {"id": "KB-ADDRESS-CHANGE", "title": "Changing a delivery address", "text": "A delivery address can be changed only while the order status is 'Preparing'. Once the status is 'Dispatched', the address is locked and cannot be changed."},
+  {"id": "KB-CANCEL", "title": "Cancelling an order", "text": "Orders can be cancelled for a full refund while the status is 'Preparing'. After dispatch, treat it as a return under the 30-day return window."},
+  {"id": "KB-GIFTCARD", "title": "Gift cards", "text": "Gift cards never expire and are not refundable for cash. A gift card balance cannot be transferred between accounts."}
+]

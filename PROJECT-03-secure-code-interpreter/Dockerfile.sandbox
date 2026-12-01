@@ -1,0 +1,16 @@
+# The sandbox execution image — built ONCE, ahead of time, with no network
+# access needed at run time. This is deliberate: the container that
+# executes model-generated code is started with `--network none` (see
+# sandbox.py), so anything it needs (pandas, numpy) must already be baked
+# in here. If code running inside needs a package that isn't in this
+# image, that's the sandbox correctly doing its job — it MUST NOT be able
+# to `pip install` anything at runtime.
+FROM python:3.12-slim
+
+RUN pip install --no-cache-dir pandas==3.0.5
+
+# Non-root user — belt and suspenders alongside --cap-drop/--security-opt
+# in sandbox.py. Never run untrusted code as root, even in a container.
+RUN useradd --create-home --uid 1000 sandboxuser
+USER sandboxuser
+WORKDIR /code

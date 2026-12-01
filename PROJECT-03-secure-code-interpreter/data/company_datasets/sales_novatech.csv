@@ -1,0 +1,9 @@
+order_id,product,units_sold,unit_price_usd,region
+NT-1001,Nova SoundBuds Pro,120,89.99,EU
+NT-1002,Nova 14 Laptop,15,1299.00,EU
+NT-1003,Nova SoundBuds Pro,80,89.99,US
+NT-1004,Nova Watch S,45,199.00,US
+NT-1005,Nova 14 Laptop,9,1299.00,APAC
+NT-1006,Nova Watch S,60,199.00,EU
+NT-1007,Nova SoundBuds Pro,200,84.99,US
+NT-1008,Nova 14 Laptop,4,1299.00,US

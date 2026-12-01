@@ -1,0 +1,17 @@
+{
+  "CUST-001": {
+    "name": "Amara Okafor",
+    "loyalty_tier": "Gold",
+    "brands_purchased_from": ["NovaTech", "NovaHome"]
+  },
+  "CUST-002": {
+    "name": "Liam Chen",
+    "loyalty_tier": "Silver",
+    "brands_purchased_from": ["NovaStyle"]
+  },
+  "CUST-003": {
+    "name": "Sofia Martins",
+    "loyalty_tier": "VIP",
+    "brands_purchased_from": ["NovaTech", "NovaStyle", "NovaHome"]
+  }
+}
